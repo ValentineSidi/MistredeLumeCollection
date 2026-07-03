@@ -1,0 +1,34 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background: rounded square, brand red -->
+  <rect width="100" height="100" rx="20" fill="#8B0000"/>
+
+  <!-- Waistband -->
+  <rect x="10" y="10" width="80" height="13" rx="3" fill="white"/>
+
+  <!-- Belt buckle -->
+  <rect x="38" y="12" width="24" height="9" rx="2" fill="#C8952A"/>
+  <rect x="43" y="14" width="14" height="5" rx="1" fill="#8B0000"/>
+
+  <!-- Trouser body and two legs — the M shape -->
+  <!-- Full outline: wide top narrowing to two leg openings with V crotch -->
+  <path
+    d="M 10 23
+       L 90 23
+       L 90 88
+       L 61 88
+       L 50 59
+       L 39 88
+       L 10 88
+       Z"
+    fill="white"
+  />
+
+  <!-- Centre seam detail — the inseam line of the trousers -->
+  <line x1="50" y1="23" x2="50" y2="57" stroke="#8B0000" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Left pocket suggestion — small arc top-left -->
+  <path d="M 17 28 Q 26 34 17 40" fill="none" stroke="#E8E8E8" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Right pocket suggestion -->
+  <path d="M 83 28 Q 74 34 83 40" fill="none" stroke="#E8E8E8" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

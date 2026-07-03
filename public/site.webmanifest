@@ -1,0 +1,17 @@
+{
+  "name": "MistredeLume",
+  "short_name": "MistredeLume",
+  "description": "Rare. Vibrant. Yours. Street style that does not ask you to break the bank.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#8B0000",
+  "theme_color": "#8B0000",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
