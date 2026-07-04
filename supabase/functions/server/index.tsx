@@ -35,7 +35,7 @@ const sb = () => createClient(
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
 );
 
-// ── JWT VERIFICATION ──────────────────────────────────────────────────────────
+// ── JWT VERIFICATION ────────────────────────────────────────────────────────
 async function getUser(c: any) {
   const auth = c.req.header("Authorization") ?? "";
   const token = auth.replace("Bearer ", "").trim();
@@ -91,7 +91,7 @@ app.get("/make-server-ba0a1e7c/config", (c) => c.json({
   cloudinaryUploadPreset: CLOUDINARY_UPLOAD_PRESET,
 }));
 
-// ── SETUP ─────────────────────────────────────────────────────────────────────
+// ── SETUP ──────────────────────────────────────────────────────────────────────
 app.post("/make-server-ba0a1e7c/admin/setup", async (c) => {
   const body = await c.req.json();
   if (!await verifyAdmin(c, body)) return c.json({ error: "Unauthorized" }, 401);
@@ -101,7 +101,7 @@ app.post("/make-server-ba0a1e7c/admin/setup", async (c) => {
   return c.json({ success: true });
 });
 
-// ── COUNTER ───────────────────────────────────────────────────────────────────
+// ── COUNTER ────────────────────────────────────────────────────────────────────
 const getNextCode = async (): Promise<string> => {
   const current = await kv.get("settings:counter") as { count: number } ?? { count: 0 };
   const next = current.count + 1;
@@ -109,7 +109,7 @@ const getNextCode = async (): Promise<string> => {
   return `M${next}`;
 };
 
-// ── CATEGORIES ────────────────────────────────────────────────────────────────
+// ── CATEGORIES ─────────────────────────────────────────────────────────────────
 const DEFAULT_CATEGORIES = ["Hoodies", "Sweatpants", "Dresses"];
 
 app.get("/make-server-ba0a1e7c/categories", async (c) =>
@@ -135,7 +135,7 @@ app.delete("/make-server-ba0a1e7c/categories/:name", async (c) => {
   return c.json(updated);
 });
 
-// ── PRODUCTS ──────────────────────────────────────────────────────────────────
+// ── PRODUCTS ───────────────────────────────────────────────────────────────────
 app.get("/make-server-ba0a1e7c/products", async (c) => {
   const products = await kv.getByPrefix("product:");
   return c.json(products.sort((a: any, b: any) =>
@@ -177,7 +177,7 @@ app.delete("/make-server-ba0a1e7c/products/:id", async (c) => {
   return c.json({ success: true });
 });
 
-// ── ANNOUNCEMENTS ─────────────────────────────────────────────────────────────
+// ── ANNOUNCEMENTS ──────────────────────────────────────────────────────────────
 app.get("/make-server-ba0a1e7c/announcements", async (c) => {
   const items = await kv.getByPrefix("announcement:");
   return c.json(items.sort((a: any, b: any) =>
@@ -200,7 +200,7 @@ app.delete("/make-server-ba0a1e7c/announcements/:id", async (c) => {
   return c.json({ success: true });
 });
 
-// ── SUBSCRIBERS ───────────────────────────────────────────────────────────────
+// ── SUBSCRIBERS ────────────────────────────────────────────────────────────────
 app.post("/make-server-ba0a1e7c/subscribers", async (c) => {
   const ip = c.req.header("CF-Connecting-IP") ?? c.req.header("X-Forwarded-For") ?? "unknown";
   const allowed = await checkRateLimit(`sub:${ip}`, 5, 60 * 60 * 1000); // 5 per hour per IP
@@ -216,11 +216,13 @@ app.post("/make-server-ba0a1e7c/subscribers", async (c) => {
 
 app.get("/make-server-ba0a1e7c/subscribers", async (c) => {
   const { pw } = c.req.query();
-  if (pw !== ADMIN_PASSWORD) return c.json({ error: "Unauthorized" }, 401);
+  const user = await getUser(c);
+  const isAuthorized = pw === ADMIN_PASSWORD || (user && await isAdminUser(user.id));
+  if (!isAuthorized) return c.json({ error: "Unauthorized" }, 401);
   return c.json(await kv.getByPrefix("subscriber:"));
 });
 
-// ── ORDERS ────────────────────────────────────────────────────────────────────
+// ── ORDERS ─────────────────────────────────────────────────────────────────────
 app.post("/make-server-ba0a1e7c/orders", async (c) => {
   const body = await c.req.json();
 
@@ -258,7 +260,9 @@ app.post("/make-server-ba0a1e7c/orders", async (c) => {
 
 app.get("/make-server-ba0a1e7c/orders", async (c) => {
   const { pw } = c.req.query();
-  if (pw !== ADMIN_PASSWORD) return c.json({ error: "Unauthorized" }, 401);
+  const user = await getUser(c);
+  const isAuthorized = pw === ADMIN_PASSWORD || (user && await isAdminUser(user.id));
+  if (!isAuthorized) return c.json({ error: "Unauthorized" }, 401);
   const orders = await kv.getByPrefix("order:");
   return c.json(orders.sort((a: any, b: any) =>
     new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
@@ -285,7 +289,7 @@ app.put("/make-server-ba0a1e7c/orders/:id", async (c) => {
   return c.json(updated);
 });
 
-// ── HERO PHOTOS ───────────────────────────────────────────────────────────────
+// ── HERO PHOTOS ────────────────────────────────────────────────────────────────
 app.get("/make-server-ba0a1e7c/hero-photos", async (c) => {
   const photos = await kv.getByPrefix("herophoto:");
   return c.json(photos.sort((a: any, b: any) => (a.order ?? 0) - (b.order ?? 0)));
