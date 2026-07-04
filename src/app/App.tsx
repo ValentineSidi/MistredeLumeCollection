@@ -1841,7 +1841,7 @@ function Footer({ setPage }: { setPage: (p: Page) => void }) {
 // ─── ROOT ─────────────────────────────────────────────────────────────────────
 function useSiteHead() {
   useEffect(() => {
-    document.title = "MistredeLume — Rare. Vibrant. Yours.";
+    document.title = "MistredeLume - Rare. Vibrant. Yours.";
 
     const setLink = (rel: string, type: string, href: string) => {
       let el = document.querySelector(`link[rel='${rel}']`) as HTMLLinkElement;
