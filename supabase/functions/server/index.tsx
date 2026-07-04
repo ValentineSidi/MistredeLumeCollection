@@ -5,18 +5,27 @@ import { createClient } from "jsr:@supabase/supabase-js@2.49.8";
 import * as kv from "./kv_store.tsx";
 
 const app = new Hono();
-const ADMIN_PASSWORD = Deno.env.get("ADMIN_PASSWORD") ?? "mistredelume2026";
+const ADMIN_PASSWORD = Deno.env.get("ADMIN_PASSWORD") ?? "";
 const CLOUDINARY_CLOUD_NAME = Deno.env.get("CLOUDINARY_CLOUD_NAME") ?? "";
 const CLOUDINARY_UPLOAD_PRESET = Deno.env.get("CLOUDINARY_UPLOAD_PRESET") ?? "mistredelume";
 
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization",
+  "Access-Control-Max-Age": "86400",
+};
+
+// Preflight — must be first, before all other routes
+app.options("*", (c) => c.text("", 200, CORS));
+
 app.use("*", logger(console.log));
-app.use("/*", cors({
-  origin: "*",
-  allowHeaders: ["Content-Type", "Authorization"],
-  allowMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-  exposeHeaders: ["Content-Length"],
-  maxAge: 600,
-}));
+
+// Attach CORS headers to every response including errors
+app.use("*", async (c, next) => {
+  await next();
+  Object.entries(CORS).forEach(([k, v]) => c.res.headers.set(k, v));
+});
 
 app.get("/make-server-ba0a1e7c/health", (c) => c.json({ status: "ok" }));
 

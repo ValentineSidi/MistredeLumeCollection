@@ -1210,13 +1210,42 @@ function HelpPage() {
 // ─── PRIVACY POLICY PAGE ─────────────────────────────────────────────────────
 function PrivacyPage() {
   const sections = [
-    { title: "What We Collect", body: "When you subscribe to our drops newsletter, we save your email address. When you place an order through WhatsApp or the site, we may note the product you ordered. That is it. We do not ask for your ID, location, bank details, or anything else." },
-    { title: "Why We Collect It", body: "Your email is used to notify you when new products drop. Your order info is stored so we can track what was ordered and mark it as fulfilled. We do not use your information for anything else." },
-    { title: "Who Sees Your Data", body: "Only us. The founder of MistredeLume and our small team. We do not sell your data, share it with advertisers, or pass it to anyone outside our operations." },
-    { title: "Emails and Newsletter", body: "If you signed up for drop notifications, you will receive emails when new products are added. Every email has an option to unsubscribe. You can also ask us directly to remove you via WhatsApp." },
-    { title: "Cookies and Tracking", body: "This website does not use tracking cookies or third-party analytics. We are not building profiles on you. We are just selling clothes." },
-    { title: "Your Rights", body: "You have the right to ask what data we have on you, request deletion, and opt out of communication. Just reach out on WhatsApp or call and we will sort it within 24 hours." },
-    { title: "Contact", body: `Questions about your data? Call or WhatsApp us on ${PHONE}. We give real answers.` },
+    {
+      title: "What We Collect",
+      body: "When you create an account, we store your name, email address, and optionally your phone number. When you subscribe to drop notifications, we save your email. When you place an order, we record the product, price, and your account email so we can track fulfilment. That is all. We do not ask for your ID, physical location, or payment details.",
+    },
+    {
+      title: "Your Account",
+      body: "You can sign in using Google or by creating an account with your email and password. Your account lets you view your order history, leave reviews, and get recognised as a returning buyer. We store your name and email. We do not store your Google password — Google handles that entirely on their side.",
+    },
+    {
+      title: "Why We Collect It",
+      body: "Your email is used to notify you when new products drop, and to match your orders to your account. Your name is shown on reviews you submit. We do not use your information for advertising, profiling, or anything outside running this store.",
+    },
+    {
+      title: "Who Sees Your Data",
+      body: "Only the MistredeLume team. We do not sell your data, share it with advertisers, or pass it to any third party outside what is needed to operate the store.",
+    },
+    {
+      title: "Reviews",
+      body: "When you submit a review, your display name (from your account) and your review text are stored. Reviews are approved before going public. If you want a review removed, contact us and we will delete it.",
+    },
+    {
+      title: "Newsletter",
+      body: "If you signed up for drop notifications, you will hear from us when new pieces are added. Every message includes an option to unsubscribe. You can also ask us directly via WhatsApp to remove you.",
+    },
+    {
+      title: "Cookies and Tracking",
+      body: "This website does not use advertising cookies or third-party analytics. We use a session cookie to keep you signed in. That is it.",
+    },
+    {
+      title: "Your Rights",
+      body: "You can ask us what data we hold about you, request that we delete your account and associated data, or opt out of any communication. Contact us on WhatsApp or call and we will handle it within 24 hours.",
+    },
+    {
+      title: "Contact",
+      body: `Questions about your data? Call or WhatsApp us on ${PHONE}. We give real answers.`,
+    },
   ];
   return (
     <div style={{ padding: "60px 24px 80px", maxWidth: "760px", margin: "0 auto" }}>
@@ -1800,7 +1829,9 @@ function Footer({ setPage }: { setPage: (p: Page) => void }) {
         </div>
       </div>
       <div style={{ maxWidth: "1320px", margin: "0 auto", borderTop: "1px solid rgba(255,255,255,0.07)", paddingTop: "24px", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
-        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", color: "rgba(255,255,255,0.22)", margin: 0 }}>2026 MistredeLume. All rights reserved. mistredelume.com</p>
+        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", color: "rgba(255,255,255,0.22)", margin: 0 }}>
+          2026 <span style={{ color: BRAND }}>MistredeLume</span>. All rights reserved. mistredelume.co.ke
+        </p>
         <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", color: "rgba(255,255,255,0.22)", margin: 0 }}>Made with love. Built in Kenya.</p>
       </div>
     </footer>
