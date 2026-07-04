@@ -1212,15 +1212,15 @@ function PrivacyPage() {
   const sections = [
     {
       title: "What We Collect",
-      body: "When you create an account, we store your name, email address, and optionally your phone number. When you subscribe to drop notifications, we save your email. When you place an order, we record the product, price, and your account email so we can track fulfilment. That is all. We do not ask for your ID, physical location, or payment details.",
+      body: "When you create an account, we store your name, email address, and optionally your phone number. When you subscribe to drop notifications, we save your email. When you place an order, we record the product, price, and your account email so we can track fulfilment. That is all.",
     },
     {
       title: "Your Account",
-      body: "You can sign in using Google or by creating an account with your email and password. Your account lets you view your order history, leave reviews, and get recognised as a returning buyer. We store your name and email. We do not store your Google password — Google handles that entirely on their side.",
+      body: "You can sign in using Google or by creating an account with your email and password. Your account lets you view your order history, leave reviews, and get recognised as a returning buyer. We store your name and email. We do not store your Google password - Google handles that entirely on their side.",
     },
     {
       title: "Why We Collect It",
-      body: "Your email is used to notify you when new products drop, and to match your orders to your account. Your name is shown on reviews you submit. We do not use your information for advertising, profiling, or anything outside running this store.",
+      body: "Your email is used to notify you when new products drop, and to match your orders to your account. Your name is shown on reviews you submit.",
     },
     {
       title: "Who Sees Your Data",
