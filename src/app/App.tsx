@@ -9,7 +9,7 @@ import { toast, Toaster } from "sonner";
 const BRAND = "#8B0000";
 const PHONE = "+254 768 240 074";
 const WA = "254768240074";
-const API = `https://${projectId}.supabase.co/functions/v1/server/make-server-ba0a1e7c`;
+const API = `https://${projectId}.supabase.co/functions/v1/make-server-ba0a1e7c`;
 
 // ─── TYPES ────────────────────────────────────────────────────────────────────
 type Page = "home" | "collections" | "new-in" | "our-story" | "help" | "admin" | "privacy" | "returns" | "account";
