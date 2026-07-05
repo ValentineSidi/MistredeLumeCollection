@@ -791,8 +791,8 @@ function ReviewsSection({ reviews, user, getToken, onAuthClick }: {
               </div>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-                <div style={{ background: "#8B0000", borderLeft: `3px solid #8B0000`, padding: "10px 14px" }}>
-                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "12px", color: "#8B0000", margin: 0 }}>
+                <div style={{ background: "#FFF8F8", borderLeft: `3px solid #8B0000`, padding: "10px 14px" }}>
+                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "12px", color: "#333", margin: 0 }}>
                     Reviewing as <strong>{user.name || user.email}</strong>
                   </p>
                 </div>
@@ -1807,9 +1807,9 @@ function Footer({ setPage }: { setPage: (p: Page) => void }) {
     <footer style={{ background: "#0A0A0A", padding: "60px 24px 32px" }}>
       <div style={{ maxWidth: "1320px", margin: "0 auto", display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "48px", marginBottom: "48px" }}>
         <div style={{ maxWidth: "280px" }}>
-          <p style={{ fontFamily: "'Oswald', sans-serif", fontWeight: 700, fontSize: "26px", color: BRAND, margin: "0 0 8px", letterSpacing: "0.1em" }}>MistredeLume</p>
+          <p style={{ fontFamily: "'Oswald', sans-serif", fontWeight: 700, fontSize: "26px", color: "#8B0000", margin: "0 0 8px", letterSpacing: "0.1em" }}>MistredeLume</p>
           <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "13px", lineHeight: 1.7, color: "rgba(255,255,255,0.4)", margin: "0 0 16px" }}>A student brand. Built for you. Worn everywhere.</p>
-          <a href={`tel:${WA}`} style={{ fontFamily: "'Inter', sans-serif", fontSize: "13px", fontWeight: 600, color: BRAND, textDecoration: "none", display: "flex", alignItems: "center", gap: "8px" }}><Phone size={13} />{PHONE}</a>
+          <a href={`tel:${WA}`} style={{ fontFamily: "'Inter', sans-serif", fontSize: "13px", fontWeight: 600, color: "#8B0000", textDecoration: "none", display: "flex", alignItems: "center", gap: "8px" }}><Phone size={13} />{PHONE}</a>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "48px" }}>
           {[
