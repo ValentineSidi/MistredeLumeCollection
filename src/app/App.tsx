@@ -791,8 +791,8 @@ function ReviewsSection({ reviews, user, getToken, onAuthClick }: {
               </div>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-                <div style={{ background: "#F0FFF4", borderLeft: `3px solid #2e7d32`, padding: "10px 14px" }}>
-                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "12px", color: "#2e7d32", margin: 0 }}>
+                <div style={{ background: "#8B0000", borderLeft: `3px solid #8B0000`, padding: "10px 14px" }}>
+                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "12px", color: "#8B0000", margin: 0 }}>
                     Reviewing as <strong>{user.name || user.email}</strong>
                   </p>
                 </div>
@@ -1015,7 +1015,7 @@ function OurStoryPage() {
     },
     {
       title: "Mental Health",
-      body: "Too many young people have been lost. Suicide. Femicide. People suffering quietly while life keeps moving around them. We are not therapists and we are not going to pretend we have all the answers. But we want to create spaces where the conversation is allowed. Where young people feel a little less alone. We believe showing up counts for something.",
+      body: "Too many young people have been lost. People suffering quietly while life keeps moving around them. We are not therapists and we are not going to pretend we have all the answers. But we want to create spaces where the conversation is allowed. Where young people feel a little less alone. We believe showing up counts for something.",
     },
     {
       title: "The Society Around Us",
