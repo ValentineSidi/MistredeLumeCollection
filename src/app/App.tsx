@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { ShoppingBag, Phone, Menu, X, ArrowRight, ChevronRight, Trash2, Plus, Search, Check, Upload, User } from "lucide-react";
+import { ShoppingBag, ShoppingCart, Phone, Menu, X, ArrowRight, ChevronRight, Trash2, Plus, Search, Check, Upload, User } from "lucide-react";
 import { projectId } from "../../utils/supabase/info";
 import { supabase } from "../lib/supabase";
 import { uploadToCloudinary } from "../lib/cloudinary";
@@ -447,8 +447,9 @@ function Navbar({ cartCount, onCartClick, onSearchClick, onAuthClick, page, setP
     { label: "Our Story", page: "our-story" },
     { label: "Help", page: "help" },
   ];
-  const nav = (p: Page) => { setPage(p); setMenuOpen(false); window.scrollTo(0, 0); };
-
+ const nav = (p: Page) => { setPage(p); setMenuOpen(false); window.scrollTo(0, 0); };
+  const profileLabel = user ? ((user.name || "").trim() || user.email || "").trim() : "";
+  const profileInitial = (profileLabel || "U").charAt(0).toUpperCase();
   return (
     <nav style={{ position: "sticky", top: 0, zIndex: 100, background: "rgba(255,255,255,0.97)", backdropFilter: "blur(14px)", borderBottom: "1px solid rgba(0,0,0,0.08)", boxShadow: scrollY > 50 ? "0 2px 20px rgba(0,0,0,0.07)" : "none", transition: "box-shadow 0.3s" }}>
       <div style={{ maxWidth: "1320px", margin: "0 auto", padding: "0 24px", height: "64px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px" }}>
@@ -475,13 +476,14 @@ function Navbar({ cartCount, onCartClick, onSearchClick, onAuthClick, page, setP
             aria-label={user ? "My account" : "Sign in"}
             title={user ? `Signed in as ${user.name || user.email}` : "Sign in or create account"}
           >
-            <User size={19} strokeWidth={1.8} style={{ color: user ? BRAND : "#0A0A0A" }} />
-            {user && (
-              <span style={{ position: "absolute", top: "2px", right: "2px", width: "7px", height: "7px", borderRadius: "50%", background: BRAND, border: "1.5px solid #fff" }} />
+            {user ? (
+              <span style={{ width: "19px", height: "19px", borderRadius: "50%", background: BRAND, color: "#fff", fontFamily: "'Inter', sans-serif", fontSize: "11px", fontWeight: 700, display: "inline-flex", alignItems: "center", justifyContent: "center", lineHeight: 1 }}>{profileInitial}</span>
+            ) : (
+              <User size={19} strokeWidth={1.8} style={{ color: "#0A0A0A" }} />
             )}
           </button>
           <button onClick={onCartClick} style={{ background: "none", border: "none", cursor: "pointer", color: "#0A0A0A", position: "relative", padding: "4px", display: "flex" }} aria-label="Cart">
-            <ShoppingBag size={19} strokeWidth={1.8} />
+            <ShoppingCart size={19} strokeWidth={1.8} />
             {cartCount > 0 && <span style={{ position: "absolute", top: "-2px", right: "-2px", width: "16px", height: "16px", background: BRAND, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Inter', sans-serif", fontSize: "9px", fontWeight: 700, color: "#fff" }}>{cartCount}</span>}
           </button>
           <button className="nav-hamburger" onClick={() => setMenuOpen(!menuOpen)} style={{ background: "none", border: "none", cursor: "pointer", color: "#0A0A0A", display: "none", padding: "4px" }}>
@@ -688,7 +690,7 @@ function CartDrawer({ items, onClose, onRemove }: { items: CartItem[]; onClose: 
         <div style={{ flex: 1, overflowY: "auto", padding: "16px 24px" }}>
           {items.length === 0 ? (
             <div style={{ textAlign: "center", padding: "60px 0" }}>
-              <ShoppingBag size={40} strokeWidth={1.2} style={{ color: "#ccc", display: "block", margin: "0 auto 12px" }} />
+              <ShoppingCart size={40} strokeWidth={1.2} style={{ color: "#ccc", display: "block", margin: "0 auto 12px" }} />
               <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "14px", color: "#999", margin: 0 }}>Your cart is empty.</p>
             </div>
           ) : (
@@ -1820,8 +1822,12 @@ function Footer({ setPage }: { setPage: (p: Page) => void }) {
             <div key={col.head}>
               <p style={{ fontFamily: "'Oswald', sans-serif", fontWeight: 600, fontSize: "13px", letterSpacing: "0.18em", color: "#fff", margin: "0 0 16px", textTransform: "uppercase" }}>{col.head}</p>
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                {col.items.map(item => (
-                  <button key={item.l} onClick={() => nav(item.p)} style={{ fontFamily: "'Inter', sans-serif", fontSize: "12px", color: "rgba(255,255,255,0.4)", background: "none", border: "none", cursor: "pointer", padding: 0, textAlign: "left", transition: "color 0.2s" }} onMouseEnter={e => (e.currentTarget.style.color = "#fff")} onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.4)")}>{item.l}</button>
+               {col.items.map(item => (
+                  item.p === "privacy" || item.p === "returns" ? (
+                    <a key={item.l} href={`#${item.p}`} style={{ fontFamily: "'Inter', sans-serif", fontSize: "12px", color: "rgba(255,255,255,0.4)", textDecoration: "none", transition: "color 0.2s" }} onMouseEnter={e => (e.currentTarget.style.color = "#fff")} onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.4)")}>{item.l}</a>
+                  ) : (
+                    <button key={item.l} onClick={() => nav(item.p)} style={{ fontFamily: "'Inter', sans-serif", fontSize: "12px", color: "rgba(255,255,255,0.4)", background: "none", border: "none", cursor: "pointer", padding: 0, textAlign: "left", transition: "color 0.2s" }} onMouseEnter={e => (e.currentTarget.style.color = "#fff")} onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.4)")}>{item.l}</button>
+                  )
                 ))}
               </div>
             </div>
@@ -1883,6 +1889,10 @@ export default function App() {
       if (window.location.hash === "#ml-admin") {
         setPage("admin");
         window.history.replaceState(null, "", window.location.pathname);
+      } else if (window.location.hash === "#privacy") {
+        setPage("privacy");
+      } else if (window.location.hash === "#returns") {
+        setPage("returns");
       }
     };
     checkHash();
