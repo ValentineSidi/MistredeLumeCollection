@@ -12,8 +12,7 @@ const WA = "254768240074";
 const API = `https://${projectId}.supabase.co/functions/v1/make-server-ba0a1e7c`;
 
 // ─── TYPES ────────────────────────────────────────────────────────────────────
-type Page = "home" | "collections" | "new-in" | "our-story" | "help" | "admin" | "privacy" | "returns" | "account";
-
+type Page = "home" | "collections" | "new-in" | "our-story" | "help" | "admin" | "privacy" | "returns" | "account" | "all-reviews";
 interface Product {
   id: string; code: string; name: string; category: string;
   price: string; tag: string; description: string;
@@ -560,7 +559,7 @@ function AnnouncementTicker({ announcements }: { announcements: Announcement[] }
 
 // ─── MARQUEE ─────────────────────────────────────────────────────────────────
 function Marquee() {
-  const items = ["SWEATPANTS", "HOODIES", "DRESSES", "MADE FOR YOU", "STUDENT BRAND", "PICK UP MTAANI", "RARE. VIBRANT. YOURS.", "SWEATPANTS", "HOODIES", "DRESSES", "MADE FOR YOU", "STUDENT BRAND", "PICK UP MTAANI", "RARE. VIBRANT. YOURS."];
+  const items = ["SWEATPANTS", "HOODIES", "DRESSES", "PAJAMAS", "MADE FOR YOU", "STUDENT BRAND", "PICK UP MTAANI", "RARE. VIBRANT. YOURS.", "SWEATPANTS", "HOODIES", "DRESSES", "MADE FOR YOU", "STUDENT BRAND", "PICK UP MTAANI", "RARE. VIBRANT. YOURS."];
   return (
     <div style={{ background: "#0A0A0A", overflow: "hidden", padding: "12px 0", borderBottom: `3px solid ${BRAND}` }}>
       <div style={{ display: "flex", animation: "marquee 28s linear infinite", whiteSpace: "nowrap" }}>
@@ -723,9 +722,9 @@ function CartDrawer({ items, onClose, onRemove }: { items: CartItem[]; onClose: 
 }
 
 // ─── REVIEWS ─────────────────────────────────────────────────────────────────
-function ReviewsSection({ reviews, user, getToken, onAuthClick }: {
+function ReviewsSection({ reviews, user, getToken, onAuthClick, setPage }: {
   reviews: Review[]; user: AuthUser | null;
-  getToken: () => Promise<string | null>; onAuthClick: () => void;
+  getToken: () => Promise<string | null>; onAuthClick: () => void; setPage: (p: Page) => void;
 }) {
   const [form, setForm] = useState({ text: "", rating: 5 });
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
@@ -751,8 +750,12 @@ function ReviewsSection({ reviews, user, getToken, onAuthClick }: {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "64px", alignItems: "flex-start" }} className="delivery-grid">
           {/* Left: existing reviews */}
           <div>
-            <SectionLabel label="What People Say" />
-            <Heading style={{ marginBottom: "32px" }}>Reviews</Heading>
+            <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: "32px", flexWrap: "wrap", gap: "12px" }}>
+              <div><SectionLabel label="What People Say" /><Heading style={{ marginBottom: 0 }}>Reviews</Heading></div>
+              {reviews.length > 6 && (
+                <button onClick={() => { setPage("all-reviews" as Page); window.scrollTo(0, 0); }} style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.16em", color: BRAND, background: "none", border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px", borderBottom: `1px solid ${BRAND}`, paddingBottom: "2px" }}>VIEW ALL <ArrowRight size={11} /></button>
+              )}
+            </div>
             {reviews.length === 0 ? (
               <div style={{ padding: "40px 32px", border: "1px dashed #D8D8D8", textAlign: "center" }}>
                 <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "14px", color: "#bbb", margin: 0 }}>No reviews yet. Be the first one.</p>
@@ -761,9 +764,10 @@ function ReviewsSection({ reviews, user, getToken, onAuthClick }: {
               <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
                 {reviews.slice(0, 6).map(r => (
                   <div key={r.id} style={{ background: "#fff", padding: "20px 22px", borderLeft: `3px solid ${BRAND}` }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "8px" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "8px", flexWrap: "wrap" }}>
                       <span style={{ fontFamily: "'Oswald', sans-serif", fontWeight: 600, fontSize: "15px", color: "#0A0A0A", letterSpacing: "0.04em" }}>{r.name}</span>
                       <span style={{ color: BRAND, fontSize: "13px", letterSpacing: "2px" }}>{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</span>
+                      <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", color: "#bbb", marginLeft: "auto" }}>{new Date(r.createdAt).toLocaleDateString("en-KE", { day: "numeric", month: "short", year: "numeric" })}</span>
                     </div>
                     <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "13px", lineHeight: 1.75, color: "#555", margin: 0 }}>{r.text}</p>
                   </div>
@@ -822,7 +826,36 @@ function ReviewsSection({ reviews, user, getToken, onAuthClick }: {
     </div>
   );
 }
-
+// ─── ALL REVIEWS PAGE ────────────────────────────────────────────────────────
+function AllReviewsPage({ reviews }: { reviews: Review[] }) {
+  return (
+    <div style={{ padding: "60px 24px 80px", maxWidth: "900px", margin: "0 auto" }}>
+      <SectionLabel label="What People Say" />
+      <Heading style={{ marginBottom: "12px" }}>All Reviews</Heading>
+      <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "14px", color: "#666", margin: "0 0 40px", lineHeight: 1.6 }}>
+        {reviews.length} {reviews.length === 1 ? "review" : "reviews"} from real customers.
+      </p>
+      {reviews.length === 0 ? (
+        <div style={{ padding: "60px 32px", border: "1px dashed #D8D8D8", textAlign: "center" }}>
+          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "14px", color: "#bbb", margin: 0 }}>No reviews yet. Be the first one.</p>
+        </div>
+      ) : (
+        <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+          {reviews.map(r => (
+            <div key={r.id} style={{ background: "#fff", padding: "24px 26px", borderLeft: `3px solid ${BRAND}`, border: "1px solid rgba(0,0,0,0.06)" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "10px", flexWrap: "wrap" }}>
+                <span style={{ fontFamily: "'Oswald', sans-serif", fontWeight: 600, fontSize: "16px", color: "#0A0A0A", letterSpacing: "0.04em" }}>{r.name}</span>
+                <span style={{ color: BRAND, fontSize: "14px", letterSpacing: "2px" }}>{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</span>
+                <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", color: "#bbb", marginLeft: "auto" }}>{new Date(r.createdAt).toLocaleDateString("en-KE", { day: "numeric", month: "short", year: "numeric" })}</span>
+              </div>
+              <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "14px", lineHeight: 1.8, color: "#555", margin: 0 }}>{r.text}</p>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 // ─── EMAIL SIGNUP ─────────────────────────────────────────────────────────────
 function EmailSignup() {
   const [email, setEmail] = useState("");
@@ -912,7 +945,7 @@ function HomePage({ products, heroPhotos, reviews, setPage, onView, user, getTok
         </div>
       </section>
 
-      <ReviewsSection reviews={reviews} user={user} getToken={getToken} onAuthClick={onAuthClick} />
+      <ReviewsSection reviews={reviews} user={user} getToken={getToken} onAuthClick={onAuthClick} setPage={setPage} />
       <EmailSignup />
 
       <div style={{ background: BRAND, padding: "36px 24px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "24px", textAlign: "center" }}>
@@ -948,7 +981,7 @@ function CollectionsPage({ products, categories, onView }: { products: Product[]
         ))}
       </div>
 
-      {available.length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "20px" }}>{available.map(p => <ProductCard key={p.id} product={p} onView={() => onView(p)} />)}</div>}
+      {available.length > 0 && <div className="product-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "20px" }}>{available.map(p => <ProductCard key={p.id} product={p} onView={() => onView(p)} />)}</div>}
       {available.length === 0 && sold.length === 0 && saleItems.length === 0 && (
         <div style={{ textAlign: "center", padding: "80px 0" }}><p style={{ fontFamily: "'Inter', sans-serif", fontSize: "15px", color: "#999" }}>Nothing here yet. Check back soon.</p></div>
       )}
@@ -1824,7 +1857,7 @@ function Footer({ setPage }: { setPage: (p: Page) => void }) {
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                {col.items.map(item => (
                   item.p === "privacy" || item.p === "returns" ? (
-                    <a key={item.l} href={`#${item.p}`} style={{ fontFamily: "'Inter', sans-serif", fontSize: "12px", color: "rgba(255,255,255,0.4)", textDecoration: "none", transition: "color 0.2s" }} onMouseEnter={e => (e.currentTarget.style.color = "#fff")} onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.4)")}>{item.l}</a>
+                    <a key={item.l} href={`#${item.p}`} onClick={e => { e.preventDefault(); nav(item.p); window.location.hash = item.p; }} style={{ fontFamily: "'Inter', sans-serif", fontSize: "12px", color: "rgba(255,255,255,0.4)", textDecoration: "none", transition: "color 0.2s" }} onMouseEnter={e => (e.currentTarget.style.color = "#fff")} onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.4)")}>{item.l}</a>
                   ) : (
                     <button key={item.l} onClick={() => nav(item.p)} style={{ fontFamily: "'Inter', sans-serif", fontSize: "12px", color: "rgba(255,255,255,0.4)", background: "none", border: "none", cursor: "pointer", padding: 0, textAlign: "left", transition: "color 0.2s" }} onMouseEnter={e => (e.currentTarget.style.color = "#fff")} onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.4)")}>{item.l}</button>
                   )
@@ -1891,8 +1924,10 @@ export default function App() {
         window.history.replaceState(null, "", window.location.pathname);
       } else if (window.location.hash === "#privacy") {
         setPage("privacy");
+        window.scrollTo(0, 0);
       } else if (window.location.hash === "#returns") {
         setPage("returns");
+        window.scrollTo(0, 0);
       }
     };
     checkHash();
@@ -1936,6 +1971,7 @@ export default function App() {
           .delivery-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
           .modal-grid { grid-template-columns: 1fr !important; }
           .preview-grid { grid-template-columns: 1fr 1fr !important; }
+          .product-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
         }
         @media (max-width: 500px) {
           .preview-grid { grid-template-columns: 1fr !important; }
@@ -1964,6 +2000,7 @@ export default function App() {
       {page === "help" && <HelpPage />}
       {page === "privacy" && <PrivacyPage />}
       {page === "returns" && <ReturnsPage />}
+      {page === "all-reviews" && <AllReviewsPage reviews={reviews} />}
       {page === "account" && auth.user && (
         <AccountPage user={auth.user} getToken={auth.getToken} signOut={() => { auth.signOut(); nav("home"); }} setPage={nav} />
       )}
