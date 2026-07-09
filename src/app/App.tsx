@@ -840,7 +840,7 @@ function EmailSignup() {
         <Heading light style={{ marginBottom: "12px" }}>Be First To Know Every Drop</Heading>
         <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "13px", lineHeight: 1.75, color: "rgba(255,255,255,0.5)", margin: "0 0 28px" }}>New pieces drop without warning. Put your email in and be the first to know before it sells out.</p>
         {status === "done" ? (
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", color: "#4caf50", fontFamily: "'Inter', sans-serif", fontSize: "14px", fontWeight: 600 }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", color: "#8B0000", fontFamily: "'Inter', sans-serif", fontSize: "14px", fontWeight: 600 }}>
             <Check size={18} strokeWidth={2.5} /> You are in. Watch your inbox.
           </div>
         ) : (
