@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
+import { Routes, Route, useNavigate, useLocation } from "react-router-dom";
 import { ShoppingBag, ShoppingCart, Phone, Menu, X, ArrowRight, ChevronRight, Trash2, Plus, Search, Check, Upload, User } from "lucide-react";
 import { projectId } from "../../utils/supabase/info";
 import { supabase } from "../lib/supabase";
@@ -1856,8 +1857,7 @@ function Footer({ setPage }: { setPage: (p: Page) => void }) {
               <p style={{ fontFamily: "'Oswald', sans-serif", fontWeight: 600, fontSize: "13px", letterSpacing: "0.18em", color: "#fff", margin: "0 0 16px", textTransform: "uppercase" }}>{col.head}</p>
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                {col.items.map(item => (
-                  item.p === "privacy" || item.p === "returns" ? (
-                    <a key={item.l} href={`#${item.p}`} onClick={e => { e.preventDefault(); nav(item.p); window.location.hash = item.p; }} style={{ fontFamily: "'Inter', sans-serif", fontSize: "12px", color: "rgba(255,255,255,0.4)", textDecoration: "none", transition: "color 0.2s" }} onMouseEnter={e => (e.currentTarget.style.color = "#fff")} onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.4)")}>{item.l}</a>
+                  <button key={item.l} onClick={() => nav(item.p)} style={{ fontFamily: "'Inter', sans-serif", fontSize: "12px", color: "rgba(255,255,255,0.4)", background: "none", border: "none", cursor: "pointer", padding: 0, textAlign: "left", transition: "color 0.2s" }} onMouseEnter={e => (e.currentTarget.style.color = "#fff")} onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.4)")}>{item.l}</button>
                   ) : (
                     <button key={item.l} onClick={() => nav(item.p)} style={{ fontFamily: "'Inter', sans-serif", fontSize: "12px", color: "rgba(255,255,255,0.4)", background: "none", border: "none", cursor: "pointer", padding: 0, textAlign: "left", transition: "color 0.2s" }} onMouseEnter={e => (e.currentTarget.style.color = "#fff")} onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.4)")}>{item.l}</button>
                   )
@@ -1902,7 +1902,48 @@ function useSiteHead() {
 
 export default function App() {
   useSiteHead();
-  const [page, setPage] = useState<Page>("home");
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // Maps a URL path to your existing Page type, so all your components
+  // (which expect a "page" string) keep working without changes.
+  const pathToPage = (pathname: string): Page => {
+    const map: Record<string, Page> = {
+      "/": "home",
+      "/collections": "collections",
+      "/new-in": "new-in",
+      "/our-story": "our-story",
+      "/help": "help",
+      "/page/privacy-policy": "privacy",
+      "/page/terms-of-service": "privacy",
+      "/page/return-policy": "returns",
+      "/account": "account",
+      "/all-reviews": "all-reviews",
+      "/ml-admin": "admin",
+    };
+    return map[pathname] ?? "home";
+  };
+
+  const pageToPath: Record<Page, string> = {
+    "home": "/",
+    "collections": "/collections",
+    "new-in": "/new-in",
+    "our-story": "/our-story",
+    "help": "/help",
+    "privacy": "/page/privacy-policy",
+    "returns": "/page/return-policy",
+    "account": "/account",
+    "all-reviews": "/all-reviews",
+    "admin": "/ml-admin",
+  };
+
+  const page = pathToPage(location.pathname);
+
+  // This replaces your old setPage — it now changes the real URL,
+  // and the URL change causes the page to update automatically.
+  const setPage = (p: Page) => {
+    navigate(pageToPath[p]);
+  };
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -1917,23 +1958,7 @@ export default function App() {
 
   // Admin: HIDDEN. Access via URL hash #ml-admin or keyboard shortcut Ctrl+Shift+A
   // Do NOT link to this anywhere on the public site.
-  useEffect(() => {
-    const checkHash = () => {
-      if (window.location.hash === "#ml-admin") {
-        setPage("admin");
-        window.history.replaceState(null, "", window.location.pathname);
-      } else if (window.location.hash === "#privacy") {
-        setPage("privacy");
-        window.scrollTo(0, 0);
-      } else if (window.location.hash === "#returns") {
-        setPage("returns");
-        window.scrollTo(0, 0);
-      }
-    };
-    checkHash();
-    window.addEventListener("hashchange", checkHash);
-    return () => window.removeEventListener("hashchange", checkHash);
-  }, []);
+  
 
   useEffect(() => {
     api<Announcement[]>("/announcements").then(setAnnouncements).catch(() => {});
