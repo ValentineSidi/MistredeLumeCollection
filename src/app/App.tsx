@@ -1900,9 +1900,9 @@ function Footer({ setPage }: { setPage: (p: Page) => void }) {
     <footer style={{ background: "#0A0A0A", padding: "60px 24px 32px" }}>
       <div style={{ maxWidth: "1320px", margin: "0 auto", display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "48px", marginBottom: "48px" }}>
         <div style={{ maxWidth: "280px" }}>
-          <p style={{ fontFamily: "'Oswald', sans-serif", fontWeight: 700, fontSize: "26px", color: "#8B0000", margin: "0 0 8px", letterSpacing: "0.1em" }}>MistredeLume</p>
+          <p style={{ fontFamily: "'Oswald', sans-serif", fontWeight: 700, fontSize: "26px", color: "#fff", margin: "0 0 8px", letterSpacing: "0.1em" }}>MistredeLume</p>
           <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "13px", lineHeight: 1.7, color: "rgba(255,255,255,0.4)", margin: "0 0 16px" }}>A student brand. Built for you. Worn everywhere.</p>
-          <a href={`tel:${WA}`} style={{ fontFamily: "'Inter', sans-serif", fontSize: "13px", fontWeight: 600, color: "#8B0000", textDecoration: "none", display: "flex", alignItems: "center", gap: "8px" }}><Phone size={13} />{PHONE}</a>
+          <a href={`tel:${WA}`} style={{ fontFamily: "'Inter', sans-serif", fontSize: "13px", fontWeight: 600, color: "rgba(255,255,255,0.22)", textDecoration: "none", display: "flex", alignItems: "center", gap: "8px" }}><Phone size={13} />{PHONE}</a>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "48px" }}>
           {[
@@ -1923,7 +1923,7 @@ function Footer({ setPage }: { setPage: (p: Page) => void }) {
       </div>
       <div style={{ maxWidth: "1320px", margin: "0 auto", borderTop: "1px solid rgba(255,255,255,0.07)", paddingTop: "24px", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
         <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", color: "rgba(255,255,255,0.22)", margin: 0 }}>
-          2026 <span style={{ color: BRAND }}>MistredeLume</span>. All rights reserved. mistredelume.co.ke
+          @ 2026 <span style={{ color: "rgba(255,255,255,0.22)" }}>MistredeLume</span>. All rights reserved. mistredelume.co.ke
         </p>
         <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", color: "rgba(255,255,255,0.22)", margin: 0 }}>Made with love. Built in Kenya.</p>
       </div>
