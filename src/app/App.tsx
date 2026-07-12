@@ -2040,9 +2040,10 @@ export default function App() {
         html { scroll-behavior: smooth; }
         * { box-sizing: border-box; }
         ::placeholder { color: #aaa; }
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: #f5f5f5; }
-        ::-webkit-scrollbar-thumb { background: #8B0000; border-radius: 2px; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #8B0000; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.25); }
         @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
         @media (max-width: 900px) {
           .nav-links { display: none !important; }
