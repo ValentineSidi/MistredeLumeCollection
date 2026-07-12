@@ -1923,7 +1923,7 @@ function Footer({ setPage }: { setPage: (p: Page) => void }) {
       </div>
       <div style={{ maxWidth: "1320px", margin: "0 auto", borderTop: "1px solid rgba(255,255,255,0.07)", paddingTop: "24px", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
         <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", color: "rgba(255,255,255,0.22)", margin: 0 }}>
-          @ 2026 <span style={{ color: "rgba(255,255,255,0.22)" }}>MistredeLume</span>. All rights reserved. mistredelume.co.ke
+          <p>&copy 2026 <span style={{ color: "rgba(255,255,255,0.22)" }}>MistredeLume</span>. All rights reserved. mistredelume.co.ke
         </p>
         <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", color: "rgba(255,255,255,0.22)", margin: 0 }}>Made with love. Built in Kenya.</p>
       </div>
