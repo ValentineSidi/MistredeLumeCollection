@@ -753,7 +753,7 @@ function ReviewsSection({ reviews, user, getToken, onAuthClick, setPage }: {
           <div>
             <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: "32px", flexWrap: "wrap", gap: "12px" }}>
               <div><SectionLabel label="What People Say" /><Heading style={{ marginBottom: 0 }}>Reviews</Heading></div>
-              {reviews.length > 6 && (
+              {reviews.length > 3 && (
                 <button onClick={() => { setPage("all-reviews" as Page); window.scrollTo(0, 0); }} style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.16em", color: BRAND, background: "none", border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px", borderBottom: `1px solid ${BRAND}`, paddingBottom: "2px" }}>VIEW ALL <ArrowRight size={11} /></button>
               )}
             </div>
@@ -1309,13 +1309,13 @@ function ReturnsPage() {
       <SectionLabel label="Policy" /><Heading>Returns Policy</Heading>
       <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "13px", color: "#999", margin: "0 0 48px" }}>Last updated: June 2026</p>
       <div style={{ borderLeft: `3px solid ${BRAND}`, paddingLeft: "24px", marginBottom: "40px" }}>
-        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "15px", lineHeight: 1.85, color: "#444", margin: 0 }}>We are a small student brand building from scratch. At this stage, we do not accept returns or offer refunds as a standard policy.</p>
+        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "15px", lineHeight: 1.85, color: "#444", margin: 0 }}>We do not accept returns or offer refunds as a standard policy.</p>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
         {[
           { title: "Before You Order", body: "Read the product description carefully. Check the price, category, and photos including the back view. If you have questions about sizing or the piece, WhatsApp us before ordering." },
-          { title: "If Something Goes Wrong", body: "If you receive the wrong item or something clearly damaged, contact us immediately on WhatsApp. We will look into it and work with you. We are not going to ignore you." },
-          { title: "What We Cannot Do", body: "We cannot accept returns for change of mind, wrong size chosen, or items that have been worn. Please order carefully." },
+          { title: "If Something Goes Wrong", body: "If you receive the wrong item, contact us immediately on WhatsApp. We will look into it and work with you. We are not going to ignore you." },
+          { title: "What We Cannot Do", body: "We cannot accept returns for change of mind, wrong size chosen. Please order carefully." },
           { title: "How to Reach Us", body: `WhatsApp or call ${PHONE}. Monday to Saturday, 8AM to 9PM. Tell us within 24 hours of picking up your order.` },
         ].map(s => (
           <div key={s.title}>
@@ -1327,7 +1327,64 @@ function ReturnsPage() {
     </div>
   );
 }
-
+// ─── TERMS OF SERVICE PAGE ────────────────────────────────────────────────────
+function TermsPage() {
+  const sections = [
+    {
+      title: "Who We Are",
+      body: "MistredeLume is a student run streetwear brand based in Kenya. By creating an account or placing an order with us, you are agreeing to these terms.",
+    },
+    {
+      title: "Your Account",
+      body: "You can sign in with Google or create an account using your email and password. You are responsible for keeping your login details safe. If you think someone else has access to your account, tell us right away on WhatsApp or by calling us.",
+    },
+    {
+      title: "Orders",
+      body: "All orders are placed and confirmed through WhatsApp or a phone call. Adding something to your cart or clicking order does not guarantee availability. We confirm stock and payment details directly with you before your order is final.",
+    },
+    {
+      title: "Pricing",
+      body: "Prices are listed in Kenyan Shillings and can change without notice. The price shown at the time you order is the price you pay, once confirmed with us.",
+    },
+    {
+      title: "Delivery",
+      body: "We use Pick Up Mtaani and countrywide delivery. Delivery times and fees depend on your location. See our Returns Policy page for what happens if something goes wrong with an order.",
+    },
+    {
+      title: "Reviews",
+      body: "If you leave a review, you are confirming it reflects your honest experience. We can remove any review that is false, abusive, or spam.",
+    },
+    {
+      title: "What We Expect From You",
+      body: "Do not use this site to do anything illegal, to harm the site, or to impersonate someone else. Do not try to access parts of the site that are not meant for you, including the admin area.",
+    },
+    {
+      title: "Changes To These Terms",
+      body: "We are a small, growing brand and these terms may be updated as we grow. If we make a real change, we will update the date below.",
+    },
+    {
+      title: "Contact",
+      body: `Questions about these terms? Call or WhatsApp us on ${PHONE}.`,
+    },
+  ];
+  return (
+    <div style={{ padding: "60px 24px 80px", maxWidth: "760px", margin: "0 auto" }}>
+      <SectionLabel label="Legal" /><Heading>Terms of Service</Heading>
+      <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "13px", color: "#999", margin: "0 0 48px" }}>Last updated: July 2026</p>
+      <div style={{ borderLeft: `3px solid ${BRAND}`, paddingLeft: "20px", marginBottom: "40px" }}>
+        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "15px", lineHeight: 1.85, color: "#444", margin: 0 }}>We keep this simple too. Using this site or creating an account means you agree to the points below.</p>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
+        {sections.map(s => (
+          <div key={s.title}>
+            <h2 style={{ fontFamily: "'Oswald', sans-serif", fontWeight: 600, fontSize: "17px", color: "#0A0A0A", margin: "0 0 10px", letterSpacing: "0.06em", textTransform: "uppercase" }}>{s.title}</h2>
+            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "14px", lineHeight: 1.82, color: "#555", margin: 0 }}>{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 // ─── ADMIN PANEL ──────────────────────────────────────────────────────────────
 function AdminPanel({ products, announcements, categories, refresh, authUser, getToken }: {
   products: Product[]; announcements: Announcement[]; categories: string[]; refresh: () => void;
@@ -1916,6 +1973,7 @@ export default function App() {
       "/page/return-policy": "returns",
       "/account": "account",
       "/all-reviews": "all-reviews",
+      "/page/terms-of-service": "terms",
       "/ml-admin": "admin",
     };
     return map[pathname] ?? "home";
@@ -1931,6 +1989,7 @@ export default function App() {
     "returns": "/page/return-policy",
     "account": "/account",
     "all-reviews": "/all-reviews",
+    "terms": "/page/terms-of-service",
     "admin": "/ml-admin",
   };
 
@@ -2023,6 +2082,7 @@ export default function App() {
       {page === "privacy" && <PrivacyPage />}
       {page === "returns" && <ReturnsPage />}
       {page === "all-reviews" && <AllReviewsPage reviews={reviews} />}
+      {page === "terms" && <TermsPage />}
       {page === "account" && auth.user && (
         <AccountPage user={auth.user} getToken={auth.getToken} signOut={() => { auth.signOut(); nav("home"); }} setPage={nav} />
       )}
