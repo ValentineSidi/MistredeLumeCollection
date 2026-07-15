@@ -21,7 +21,7 @@ interface Product {
   isSold: boolean; isNewIn: boolean; showInSlideshow: boolean; createdAt: string;
 }
 interface Announcement { id: string; title: string; body: string; createdAt: string; }
-interface HeroPhoto { id: string; imageUrl: string; caption: string; order: number; createdAt: string; }
+interface HeroPhoto { id: string; imageUrl: string; mediaType?: "image" | "video"; caption: string; order: number; createdAt: string; }
 interface Review { id: string; name: string; text: string; rating: number; approved: boolean; createdAt: string; }
 interface Order {
   id: string; productId: string; productCode: string; productName: string;
