@@ -17,7 +17,7 @@ async function getConfig(): Promise<CloudinaryConfig> {
   }
 }
 
-export async function uploadToCloudinary(file: File): Promise<string> {
+export async function uploadToCloudinary(file: File, resourceType: "image" | "video" = "image"): Promise<string> {
   const config = await getConfig();
   if (!config.cloudinaryCloudName) {
     throw new Error(
@@ -28,7 +28,7 @@ export async function uploadToCloudinary(file: File): Promise<string> {
   form.append("file", file);
   form.append("upload_preset", config.cloudinaryUploadPreset);
   const res = await fetch(
-    `https://api.cloudinary.com/v1_1/${config.cloudinaryCloudName}/image/upload`,
+    `https://api.cloudinary.com/v1_1/${config.cloudinaryCloudName}/${resourceType}/upload`,
     { method: "POST", body: form }
   );
   if (!res.ok) throw new Error("Upload failed. Check that your Cloudinary upload preset is set to Unsigned.");
