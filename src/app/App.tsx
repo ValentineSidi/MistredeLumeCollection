@@ -293,10 +293,15 @@ function HeroSlideshow({ products, heroPhotos, setPage }: { products: Product[];
           ? "https://images.unsplash.com/photo-1770283554092-27e1b0b03f82?w=1600&h=1000&fit=crop&auto=format"
           : slide.type === "product" ? slide.data.frontImage
           : slide.data.imageUrl;
+        const isVideo = slide.type === "photo" && slide.data.mediaType === "video";
         const isHero = slide.type === "hero";
         return (
           <div key={i} style={{ position: "absolute", inset: 0, transition: "opacity 1.2s ease", opacity: idx === i ? 1 : 0, pointerEvents: "none" }}>
-            <img src={imgSrc} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: isHero ? "center top" : "center", filter: isHero ? "brightness(0.38)" : "brightness(0.45)" }} />
+            {isVideo ? (
+  <video src={imgSrc} autoPlay muted loop playsInline style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.45)" }} />
+) : (
+  <img src={imgSrc} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: isHero ? "center top" : "center", filter: isHero ? "brightness(0.38)" : "brightness(0.45)" }} />
+)}
             <div style={{ position: "absolute", inset: 0, background: isHero ? "linear-gradient(to right, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.6) 100%)" : "linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.75) 100%)" }} />
           </div>
         );
@@ -1221,7 +1226,7 @@ function HelpPage() {
   const sections = [
     { title: "How To Order via WhatsApp", items: ["Browse Collections and find what you want.", "Click on the item and tap ORDER VIA WHATSAPP.", "WhatsApp opens with your order pre-filled. Send it to us.", "We confirm and send you payment details.", "Once payment is confirmed, we dispatch your order.", "Pick Up Mtaani sends you an SMS when your package is at your nearest agent."] },
     { title: "Delivery Info", items: ["We use Pick Up Mtaani for all deliveries across Kenya.", "Pick Up Mtaani has over 3,000 collection points nationwide.", "A small fee is charged by Pick Up Mtaani. The amount depends on your location.", "You get an SMS or app notification when your order arrives.", "You collect using the code or ID sent to you."] },
-    { title: "Returns Policy", items: ["We do not accept returns at this time.", "Please check product descriptions carefully before ordering.", "If you receive the wrong item or something damaged, contact us immediately via WhatsApp or call.", "We handle genuine issues case by case."] },
+    { title: "Returns Policy", items: ["We do not accept returns at this time.", "Please check product descriptions carefully before ordering.", "If you receive the wrong item, contact us immediately via WhatsApp or call.", "We handle genuine issues case by case."] },
     { title: "Contact Us", items: [`Call us: ${PHONE}`, `WhatsApp: ${PHONE} (we respond faster here)`, "Monday to Saturday, 8AM to 9PM."] },
   ];
   return (
@@ -1516,21 +1521,22 @@ function AdminPanel({ products, announcements, categories, refresh, authUser, ge
     catch { toast.error("Could not load hero photos."); }
   };
 
-  const addHeroPhoto = async (imageUrl: string) => {
-    if (!imageUrl) return;
-    try {
-      await api("/hero-photos", { method: "POST", body: JSON.stringify({ adminPassword: pw, imageUrl, caption: heroPhotoCaption }) });
-      setHeroPhotoUrl(""); setHeroPhotoCaption("");
-      loadHeroPhotos(); refresh(); toast.success("Photo added to slideshow");
-    } catch (e: any) { toast.error(e.message); }
-  };
+  const addHeroPhoto = async (imageUrl: string, mediaType: "image" | "video" = "image") => {
+  if (!imageUrl) return;
+  try {
+    await api("/hero-photos", { method: "POST", body: JSON.stringify({ adminPassword: pw, imageUrl, mediaType, caption: heroPhotoCaption }) });
+    setHeroPhotoUrl(""); setHeroPhotoCaption("");
+    loadHeroPhotos(); refresh(); toast.success(mediaType === "video" ? "Video added to slideshow" : "Photo added to slideshow");
+  } catch (e: any) { toast.error(e.message); }
+};
 
   const uploadHeroPhoto = async (file: File) => {
-    try {
-      const url = await uploadToCloudinary(file);
-      addHeroPhoto(url);
-    } catch (e: any) { toast.error(e.message); }
-  };
+  try {
+    const mediaType = file.type.startsWith("video") ? "video" : "image";
+    const url = await uploadToCloudinary(file, mediaType);
+    addHeroPhoto(url, mediaType);
+  } catch (e: any) { toast.error(e.message); }
+};
 
   const deleteHeroPhoto = async (id: string) => {
     try {
@@ -1577,7 +1583,7 @@ function AdminPanel({ products, announcements, categories, refresh, authUser, ge
           <label style={lbl}>Password</label>
           <input type="password" value={pw} onChange={e => setPw(e.target.value)} onKeyDown={e => { if (e.key === "Enter") tryPasswordLogin(); }} placeholder="Admin password" style={{ ...field, marginBottom: "16px" }} />
           <Btn onClick={tryPasswordLogin} style={{ width: "100%", justifyContent: "center", padding: "14px" }}>SIGN IN</Btn>
-          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", color: "#bbb", marginTop: "14px", lineHeight: 1.6 }}>Password is set via ADMIN_PASSWORD in your Supabase Edge Function secrets. Or add your user ID to the admin_users table to sign in automatically.</p>
+          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", color: "#bbb", marginTop: "14px", lineHeight: 1.6 }}>Karibu MistredeLume Admin.</p>
         </div>
       </div>
     );
@@ -1827,11 +1833,11 @@ function AdminPanel({ products, announcements, categories, refresh, authUser, ge
       {tab === "hero-photos" && (
         <div>
           <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "13px", color: "#666", marginBottom: "24px", lineHeight: 1.7 }}>
-            Upload any photos you want to appear in the home page slideshow — group photos, children home visits, behind the scenes. They rotate alongside product teasers.
+            Upload any photos you want to appear in the home page slideshow - group photos, children home visits, behind the scenes. They rotate alongside product teasers.
           </p>
           <div style={{ maxWidth: "520px", marginBottom: "32px" }}>
             <label style={lbl}>Upload a Photo</label>
-            <input ref={heroPhotoRef} type="file" accept="image/*" style={{ display: "none" }} onChange={e => { const f = e.target.files?.[0]; if (f) uploadHeroPhoto(f); }} />
+            <input ref={heroPhotoRef} type="file" accept="image/*,video/*" style={{ display: "none" }} onChange={e => { const f = e.target.files?.[0]; if (f) uploadHeroPhoto(f); }} />
             <div style={{ display: "flex", gap: "8px", marginBottom: "12px" }}>
               <button onClick={() => heroPhotoRef.current?.click()} style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", padding: "10px 18px", background: "#F2F2F2", border: "1px solid #D0D0D0", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}>
                 <Upload size={13} /> Upload Photo
