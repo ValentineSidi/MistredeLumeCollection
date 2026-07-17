@@ -999,7 +999,7 @@ function CollectionsPage({ products, categories, onView }: { products: Product[]
   </div>
 </div>
 
-      {available.length > 0 && <div className="product-grid" style={{ display: "grid", gridTemplateColumns: `repeat(auto-fill, ${colWidths[density]})`, gap: density === "compact" ? "12px" : "20px" }}
+      {available.length > 0 && <div className="product-grid" style={{ display: "grid", gridTemplateColumns: `repeat(auto-fill, ${colWidths[density]})`, gap: density === "compact" ? "12px" : "20px" }}>{available.map(p => <ProductCard key={p.id} product={p} onView={() => onView(p)} />)}</div>}
       {available.length === 0 && sold.length === 0 && saleItems.length === 0 && (
         <div style={{ textAlign: "center", padding: "80px 0" }}><p style={{ fontFamily: "'Inter', sans-serif", fontSize: "15px", color: "#999" }}>Nothing here yet. Check back soon.</p></div>
       )}
