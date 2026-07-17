@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Routes, Route, useNavigate, useLocation } from "react-router-dom";
-import { ShoppingBag, ShoppingCart, Phone, Menu, X, ArrowRight, ChevronRight, Trash2, Plus, Search, Check, Upload, User } from "lucide-react";
+import { ShoppingBag, ShoppingCart, Phone, Menu, X, ArrowRight, ChevronRight, Trash2, Plus, Search, Check, Upload, User, LayoutGrid, Grid2x2, Grid3x3 } from "lucide-react";
 import { projectId } from "../../utils/supabase/info";
 import { supabase } from "../lib/supabase";
 import { uploadToCloudinary } from "../lib/cloudinary";
@@ -970,6 +970,8 @@ function HomePage({ products, heroPhotos, reviews, setPage, onView, user, getTok
 // ─── COLLECTIONS PAGE ─────────────────────────────────────────────────────────
 function CollectionsPage({ products, categories, onView }: { products: Product[]; categories: string[]; onView: (p: Product) => void }) {
   const [cat, setCat] = useState("All");
+  const [density, setDensity] = useState<"large" | "standard" | "compact">("standard");
+  const colWidths = { large: "minmax(320px, 1fr)", standard: "minmax(260px, 1fr)", compact: "minmax(180px, 1fr)" };
 
   const saleItems = products.filter(p => p.tag === "Sale" && !p.isSold);
   const nonSale = cat === "All" ? products.filter(p => p.tag !== "Sale") : products.filter(p => p.category === cat && p.tag !== "Sale");
@@ -981,13 +983,23 @@ function CollectionsPage({ products, categories, onView }: { products: Product[]
       <SectionLabel label="MistredeLume" /><Heading>Collections</Heading>
       <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "14px", color: "#666", margin: "0 0 32px", lineHeight: 1.6 }}>Everything we have got. Pick what speaks to you.</p>
 
-      <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "40px" }}>
-        {["All", ...categories].map(c => (
-          <button key={c} onClick={() => setCat(c)} style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", padding: "9px 20px", border: `1.5px solid ${cat === c ? BRAND : "#D0D0D0"}`, background: cat === c ? BRAND : "#fff", color: cat === c ? "#fff" : "#444", cursor: "pointer", transition: "all 0.2s", textTransform: "uppercase" }}>{c}</button>
-        ))}
-      </div>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", marginBottom: "40px" }}>
+  <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+    {["All", ...categories].map(c => (
+      <button key={c} onClick={() => setCat(c)} style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", padding: "9px 20px", border: `1.5px solid ${cat === c ? BRAND : "#D0D0D0"}`, background: cat === c ? BRAND : "#fff", color: cat === c ? "#fff" : "#444", cursor: "pointer", transition: "all 0.2s", textTransform: "uppercase" }}>{c}</button>
+    ))}
+  </div>
+        
+  <div style={{ display: "flex", gap: "6px" }}>
+    {([["large", Grid2x2], ["standard", LayoutGrid], ["compact", Grid3x3]] as const).map(([d, Icon]) => (
+      <button key={d} onClick={() => setDensity(d)} title={d} style={{ background: density === d ? BRAND : "#F2F2F2", border: `1px solid ${density === d ? BRAND : "#D0D0D0"}`, cursor: "pointer", padding: "8px", display: "flex", color: density === d ? "#fff" : "#666" }}>
+        <Icon size={16} strokeWidth={1.8} />
+      </button>
+    ))}
+  </div>
+</div>
 
-      {available.length > 0 && <div className="product-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "20px" }}>{available.map(p => <ProductCard key={p.id} product={p} onView={() => onView(p)} />)}</div>}
+      {available.length > 0 && <div className="product-grid" style={{ display: "grid", gridTemplateColumns: `repeat(auto-fill, ${colWidths[density]})`, gap: density === "compact" ? "12px" : "20px" }}
       {available.length === 0 && sold.length === 0 && saleItems.length === 0 && (
         <div style={{ textAlign: "center", padding: "80px 0" }}><p style={{ fontFamily: "'Inter', sans-serif", fontSize: "15px", color: "#999" }}>Nothing here yet. Check back soon.</p></div>
       )}
@@ -1002,7 +1014,7 @@ function CollectionsPage({ products, categories, onView }: { products: Product[]
             </div>
             <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", fontWeight: 700, background: "#2e7d32", color: "#fff", padding: "5px 12px", letterSpacing: "0.12em" }}>LIMITED TIME</span>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "20px" }}>
+          style={{ display: "grid", gridTemplateColumns: `repeat(auto-fill, ${colWidths[density]})`, gap: density === "compact" ? "12px" : "20px" }}
             {saleItems.map(p => <ProductCard key={p.id} product={p} onView={() => onView(p)} />)}
           </div>
         </div>
@@ -1011,8 +1023,7 @@ function CollectionsPage({ products, categories, onView }: { products: Product[]
       {sold.length > 0 && (
         <div style={{ paddingTop: "48px", marginTop: "48px", borderTop: "1px solid rgba(0,0,0,0.08)" }}>
           <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.22em", color: "#bbb", margin: "0 0 24px", textTransform: "uppercase" }}>Already Gone</p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "20px" }}>{sold.map(p => <ProductCard key={p.id} product={p} onView={() => {}} />)}</div>
-        </div>
+          style={{ display: "grid", gridTemplateColumns: `repeat(auto-fill, ${colWidths[density]})`, gap: density === "compact" ? "12px" : "20px" }}
       )}
     </div>
   );
