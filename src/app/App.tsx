@@ -1014,16 +1014,16 @@ function CollectionsPage({ products, categories, onView }: { products: Product[]
             </div>
             <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", fontWeight: 700, background: "#2e7d32", color: "#fff", padding: "5px 12px", letterSpacing: "0.12em" }}>LIMITED TIME</span>
           </div>
-          style={{ display: "grid", gridTemplateColumns: `repeat(auto-fill, ${colWidths[density]})`, gap: density === "compact" ? "12px" : "20px" }}
+          <div style={{ display: "grid", gridTemplateColumns: `repeat(auto-fill, ${colWidths[density]})`, gap: density === "compact" ? "12px" : "20px" }}>
             {saleItems.map(p => <ProductCard key={p.id} product={p} onView={() => onView(p)} />)}
           </div>
         </div>
       )}
-
       {sold.length > 0 && (
         <div style={{ paddingTop: "48px", marginTop: "48px", borderTop: "1px solid rgba(0,0,0,0.08)" }}>
           <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.22em", color: "#bbb", margin: "0 0 24px", textTransform: "uppercase" }}>Already Gone</p>
-          style={{ display: "grid", gridTemplateColumns: `repeat(auto-fill, ${colWidths[density]})`, gap: density === "compact" ? "12px" : "20px" }}
+          <div style={{ display: "grid", gridTemplateColumns: `repeat(auto-fill, ${colWidths[density]})`, gap: density === "compact" ? "12px" : "20px" }}>{sold.map(p => <ProductCard key={p.id} product={p} onView={() => {}} />)}</div>
+        </div>
       )}
     </div>
   );
