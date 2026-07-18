@@ -1,6 +1,6 @@
 import { projectId } from "./supabase";
 
-export const API = `https://${projectId}.supabase.co/functions/v1/server/make-server-ba0a1e7c`;
+export const API = `https://${projectId}.supabase.co/functions/v1/make-server-ba0a1e7c`;
 
 export async function api<T>(path: string, opts?: RequestInit): Promise<T> {
   const res = await fetch(`${API}${path}`, {
