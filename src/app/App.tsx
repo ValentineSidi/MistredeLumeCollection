@@ -999,7 +999,7 @@ function CollectionsPage({ products, categories, onView }: { products: Product[]
   </div>
 </div>
 
-      {available.length > 0 && <div className="product-grid" style={{ display: "grid", gridTemplateColumns: `repeat(auto-fill, ${colWidths[density]})`, gap: density === "compact" ? "12px" : "20px" }}>{available.map(p => <ProductCard key={p.id} product={p} onView={() => onView(p)} />)}</div>}
+      {available.length > 0 && <div className="product-grid" data-density={density} style={{ ... }}> style={{ display: "grid", gridTemplateColumns: `repeat(auto-fill, ${colWidths[density]})`, gap: density === "compact" ? "12px" : "20px" }}>{available.map(p => <ProductCard key={p.id} product={p} onView={() => onView(p)} />)}</div>}
       {available.length === 0 && sold.length === 0 && saleItems.length === 0 && (
         <div style={{ textAlign: "center", padding: "80px 0" }}><p style={{ fontFamily: "'Inter', sans-serif", fontSize: "15px", color: "#999" }}>Nothing here yet. Check back soon.</p></div>
       )}
@@ -2077,7 +2077,9 @@ export default function App() {
           .delivery-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
           .modal-grid { grid-template-columns: 1fr !important; }
           .preview-grid { grid-template-columns: 1fr 1fr !important; }
-          .product-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
+          .product-grid[data-density="compact"] { grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
+          .product-grid[data-density="standard"] { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
+          .product-grid[data-density="large"] { grid-template-columns: repeat(1, 1fr) !important; gap: 16px !important; }
         }
         @media (max-width: 500px) {
           .preview-grid { grid-template-columns: 1fr !important; }
