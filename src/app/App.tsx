@@ -286,7 +286,7 @@ function HeroSlideshow({ products, heroPhotos, setPage }: { products: Product[];
   const cur = slides[idx];
 
   return (
-    <section style={{ position: "relative", width: "100%", minHeight: "92svh", display: "flex", flexDirection: "column", justifyContent: "center", overflow: "hidden" }}>
+    <section style={{ position: "relative", width: "100%", minHeight: "92vh", display: "flex", flexDirection: "column", justifyContent: "center", overflow: "hidden" }}>
       {/* Background layers */}
       {slides.map((slide, i) => {
         const imgSrc = slide.type === "hero"
@@ -425,7 +425,7 @@ function SearchModal({ products, onClose, onView }: { products: Product[]; onClo
 
         {!q.trim() && (
           <div style={{ padding: "24px 20px" }}>
-            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "12px", color: "#999", margin: "0 0 12px" }}>Saw a code on our TikTok or Instagram? Type it here.</p>
+            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "12px", color: "#999", margin: "0 0 12px" }}>Saw something in our socials? Type it here.</p>
             <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
               {products.filter(p => !p.isSold).slice(0, 6).map(p => (
                 <button key={p.id} onClick={() => setQ(p.code)} style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", fontWeight: 700, padding: "6px 12px", background: "#F2F2F2", border: "none", cursor: "pointer", color: "#0A0A0A", letterSpacing: "0.1em" }}>{p.code}</button>
