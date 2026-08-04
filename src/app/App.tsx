@@ -893,7 +893,43 @@ function EmailSignup() {
     </div>
   );
 }
+// ─── LATEST DROPS CAROUSEL (infinite loop) ─────────────────────────────────────
+function LatestDropsCarousel({ products, onView }: { products: Product[]; onView: (p: Product) => void }) {
+  const [paused, setPaused] = useState(false);
+  if (products.length === 0) return null;
 
+  // Duplicate the list so the loop feels seamless, no snap-back moment
+  const loop = [...products, ...products];
+
+  return (
+    <div style={{ overflow: "hidden", position: "relative" }}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div className="drops-track" style={{
+        display: "flex", gap: "20px", width: "max-content",
+        animation: `dropsScroll ${products.length * 4}s linear infinite`,
+        animationPlayState: paused ? "paused" : "running",
+      }}>
+        {loop.map((p, i) => (
+          <div key={`${p.id}-${i}`} className="drops-card" style={{ flex: "0 0 280px" }}>
+            <ProductCard product={p} onView={() => onView(p)} />
+          </div>
+        ))}
+      </div>
+
+      <style>{`
+        @keyframes dropsScroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        @media (max-width: 700px) {
+          .drops-card { flex: 0 0 220px !important; }
+        }
+      `}</style>
+    </div>
+  );
+}
 // ─── HOME PAGE ────────────────────────────────────────────────────────────────
 function HomePage({ products, heroPhotos, reviews, setPage, onView, user, getToken, onAuthClick }: {
   products: Product[]; heroPhotos: HeroPhoto[]; reviews: Review[];
@@ -901,7 +937,7 @@ function HomePage({ products, heroPhotos, reviews, setPage, onView, user, getTok
   user: AuthUser | null; getToken: () => Promise<string | null>; onAuthClick: () => void;
 }) {
   const nav = (p: Page) => { setPage(p); window.scrollTo(0, 0); };
-  const featured = products.filter(p => !p.isSold).slice(0, 3);
+  const featured = products.filter(p => !p.isSold).slice(0, 16);
 
   return (
     <>
@@ -914,9 +950,7 @@ function HomePage({ products, heroPhotos, reviews, setPage, onView, user, getTok
           <button onClick={() => nav("collections")} style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.16em", color: BRAND, background: "none", border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px", borderBottom: `1px solid ${BRAND}`, paddingBottom: "2px" }}>VIEW ALL <ArrowRight size={11} /></button>
         </div>
         {featured.length > 0 ? (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "20px" }}>
-            {featured.map(p => <ProductCard key={p.id} product={p} onView={() => onView(p)} />)}
-          </div>
+          <LatestDropsCarousel products={featured} onView={onView} />
         ) : (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "20px" }} className="preview-grid">
             {[1, 2, 3].map(i => (
