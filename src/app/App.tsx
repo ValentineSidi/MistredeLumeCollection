@@ -1932,7 +1932,7 @@ function Footer({ setPage }: { setPage: (p: Page) => void }) {
           {[
             { head: "Shop", items: [{ l: "Collections", p: "collections" as Page }, { l: "New In", p: "new-in" as Page }] },
             { head: "Brand", items: [{ l: "Our Story", p: "our-story" as Page }, { l: "Help", p: "help" as Page }, { l: "My Account", p: "account" as Page }] },
-            { head: "Policies", items: [{ l: "Privacy Policy", p: "privacy" as Page }, { l: "Returns Policy", p: "returns" as Page }] },
+            { head: "Policies", items: [{ l: "Privacy Policy", p: "privacy" as Page }, { l: "Returns Policy", p: "returns" as Page }, { l: "Terms of Service", p: "terms" as Page }] },
           ].map(col => (
             <div key={col.head}>
               <p style={{ fontFamily: "'Oswald', sans-serif", fontWeight: 600, fontSize: "13px", letterSpacing: "0.18em", color: "#fff", margin: "0 0 16px", textTransform: "uppercase" }}>{col.head}</p>
