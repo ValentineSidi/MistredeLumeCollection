@@ -1,8 +1,14 @@
 packages:
   - '.'
+allowBuilds:
+  '@tailwindcss/oxide': true
+  esbuild: true
+overrides:
+  vite: 6.3.5
 supportedArchitectures:
   os:
     - linux
+    - win32
   cpu:
     - x64
     - arm64

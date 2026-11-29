@@ -71,6 +71,12 @@ app.get("/make-server-ba0a1e7c/admin/is-admin", async (c) => {
   return c.json({ isAdmin: admin, userId: user.id });
 });
 
+app.post("/make-server-ba0a1e7c/admin/verify", async (c) => {
+  const body = await c.req.json();
+  if (!await verifyAdmin(c, body)) return c.json({ error: "Unauthorized" }, 401);
+  return c.json({ success: true });
+});
+
 // ── RATE LIMITING (KV-backed, survives across instances) ─────────────────────
 async function checkRateLimit(key: string, limit: number, windowMs: number): Promise<boolean> {
   const now = Date.now();
@@ -112,14 +118,19 @@ const getNextCode = async (): Promise<string> => {
 // ── CATEGORIES ─────────────────────────────────────────────────────────────────
 const DEFAULT_CATEGORIES = ["Hoodies", "Sweatpants", "Dresses"];
 
-app.get("/make-server-ba0a1e7c/categories", async (c) =>
-  c.json(await kv.get("settings:categories") ?? DEFAULT_CATEGORIES)
-);
+const getCategories = async (): Promise<string[]> => {
+  const stored: string[] = await kv.get("settings:categories") ?? DEFAULT_CATEGORIES;
+  const categories = stored.filter(category => category !== "__probe__");
+  if (categories.length !== stored.length) await kv.set("settings:categories", categories);
+  return categories;
+};
+
+app.get("/make-server-ba0a1e7c/categories", async (c) => c.json(await getCategories()));
 
 app.post("/make-server-ba0a1e7c/categories", async (c) => {
   const body = await c.req.json();
   if (!await verifyAdmin(c, body)) return c.json({ error: "Unauthorized" }, 401);
-  const stored: string[] = await kv.get("settings:categories") ?? DEFAULT_CATEGORIES;
+  const stored = await getCategories();
   if (stored.includes(body.name)) return c.json({ error: "Already exists" }, 400);
   const updated = [...stored, body.name];
   await kv.set("settings:categories", updated);
@@ -129,7 +140,7 @@ app.post("/make-server-ba0a1e7c/categories", async (c) => {
 app.delete("/make-server-ba0a1e7c/categories/:name", async (c) => {
   const body = await c.req.json();
   if (!await verifyAdmin(c, body)) return c.json({ error: "Unauthorized" }, 401);
-  const stored: string[] = await kv.get("settings:categories") ?? DEFAULT_CATEGORIES;
+  const stored = await getCategories();
   const updated = stored.filter(s => s !== c.req.param("name"));
   await kv.set("settings:categories", updated);
   return c.json(updated);
